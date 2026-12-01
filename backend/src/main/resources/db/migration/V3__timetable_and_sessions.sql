@@ -1,0 +1,43 @@
+CREATE TABLE timetable_slots (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    offering_id BIGINT NOT NULL,
+    faculty_id BIGINT NOT NULL,
+    room_id BIGINT NOT NULL,
+    day_of_week TINYINT NOT NULL,
+    start_time TIME NOT NULL,
+    end_time TIME NOT NULL,
+    valid_from DATE NOT NULL,
+    valid_to DATE NOT NULL,
+    active BOOLEAN NOT NULL DEFAULT TRUE,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    CONSTRAINT chk_timetable_day_of_week CHECK (day_of_week BETWEEN 1 AND 7),
+    CONSTRAINT fk_timetable_offering FOREIGN KEY (offering_id) REFERENCES course_offerings(id),
+    CONSTRAINT fk_timetable_faculty FOREIGN KEY (faculty_id) REFERENCES faculty_profiles(id),
+    CONSTRAINT fk_timetable_room FOREIGN KEY (room_id) REFERENCES rooms(id),
+    INDEX idx_timetable_day_start (day_of_week, start_time)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+CREATE TABLE attendance_sessions (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    slot_id BIGINT NOT NULL,
+    offering_id BIGINT NOT NULL,
+    faculty_id BIGINT NOT NULL,
+    session_date DATE NOT NULL,
+    status VARCHAR(20) NOT NULL DEFAULT 'SCHEDULED',
+    opened_at DATETIME(3) NULL,
+    closes_at DATETIME(3) NULL,
+    closed_at DATETIME(3) NULL,
+    qr_secret VARCHAR(64) NOT NULL,
+    rotation_seconds INT NOT NULL DEFAULT 20,
+    late_after_minutes INT NOT NULL DEFAULT 10,
+    created_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    updated_at DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3) ON UPDATE CURRENT_TIMESTAMP(3),
+    CONSTRAINT uk_attendance_sessions_slot_date UNIQUE (slot_id, session_date),
+    CONSTRAINT chk_attendance_sessions_status CHECK (status IN ('SCHEDULED', 'OPEN', 'CLOSED', 'CANCELLED')),
+    CONSTRAINT fk_attendance_sessions_slot FOREIGN KEY (slot_id) REFERENCES timetable_slots(id),
+    CONSTRAINT fk_attendance_sessions_offering FOREIGN KEY (offering_id) REFERENCES course_offerings(id),
+    CONSTRAINT fk_attendance_sessions_faculty FOREIGN KEY (faculty_id) REFERENCES faculty_profiles(id),
+    INDEX idx_sessions_date_status (session_date, status),
+    INDEX idx_sessions_offering_status (offering_id, status)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
