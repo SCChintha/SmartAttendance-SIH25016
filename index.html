@@ -1,0 +1,1288 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SmartAttend (SIH25016) — Production-ready college attendance platform with rotating HMAC QR codes, anti-proxy device binding, geofencing, STOMP WebSockets, and SHA-256 tamper-evident audit logs." />
+  <title>SmartAttend — Anti-Proxy College Attendance Platform</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-muted: #f1f5f9;
+      --surface-dark: #0b1120;
+      --surface-dark-2: #111a2e;
+      --ink: #0f172a;
+      --ink-muted: #475569;
+      --ink-subtle: #64748b;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --rose: #e11d48;
+      --rose-soft: #fff1f2;
+      --violet: #7c3aed;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px -1px rgba(15, 23, 42, 0.04);
+      --shadow-lg: 0 24px 48px -12px rgba(15, 23, 42, 0.14);
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      --max-w: 1200px;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .mono {
+      font-family: var(--font-mono);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 10px;
+      padding: 11px 18px;
+      font-size: 0.9375rem;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: background-color 0.16s ease, border-color 0.16s ease, transform 0.12s ease, box-shadow 0.16s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-hover);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.32);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-secondary:hover {
+      background: var(--surface-muted);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 8px 12px;
+    }
+
+    .btn-ghost:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    .btn-sm {
+      padding: 8px 13px;
+      font-size: 0.8125rem;
+      border-radius: 8px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .badge-blue {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bfdbfe;
+    }
+
+    .badge-emerald {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #a7f3d0;
+    }
+
+    .badge-amber {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border: 1px solid #fde68a;
+    }
+
+    .badge-rose {
+      background: var(--rose-soft);
+      color: var(--rose);
+      border: 1px solid #fecdd3;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+      position: relative;
+      display: inline-block;
+    }
+
+    .pulse-dot::after {
+      content: "";
+      position: absolute;
+      inset: -3px;
+      border-radius: 50%;
+      border: 1.5px solid currentColor;
+      opacity: 0.5;
+      animation: ping 1.8s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes ping {
+      75%, 100% {
+        transform: scale(1.9);
+        opacity: 0;
+      }
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(248, 250, 252, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.125rem;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.28);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-links a {
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      transition: color 0.15s, background-color 0.15s;
+    }
+
+    .nav-links a:hover {
+      color: var(--ink);
+      background: var(--surface-muted);
+    }
+
+    .nav-actions {
+      display: none;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .mobile-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .mobile-drawer {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 16px 20px 20px;
+    }
+
+    .mobile-drawer.open {
+      display: block;
+    }
+
+    .mobile-drawer-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .mobile-drawer-links a {
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-weight: 500;
+      color: var(--ink-muted);
+    }
+
+    .mobile-drawer-links a:hover {
+      background: var(--surface-muted);
+      color: var(--ink);
+    }
+
+    @media (min-width: 900px) {
+      .nav-links,
+      .nav-actions {
+        display: flex;
+      }
+      .mobile-toggle,
+      .mobile-drawer {
+        display: none !important;
+      }
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 48px 0 64px;
+      background:
+        radial-gradient(900px 420px at 15% -10%, rgba(37, 99, 235, 0.10), transparent 60%),
+        radial-gradient(760px 380px at 88% 8%, rgba(5, 150, 105, 0.08), transparent 60%),
+        var(--bg);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 980px) {
+      .hero {
+        padding: 68px 0 80px;
+      }
+      .hero-grid {
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 48px;
+      }
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      color: var(--ink);
+    }
+
+    .hero-accent {
+      background: linear-gradient(120deg, #2563eb 0%, #059669 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-lead {
+      margin: 0 0 28px;
+      font-size: 1.0625rem;
+      color: var(--ink-muted);
+      max-width: 560px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 30px;
+    }
+
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+      max-width: 540px;
+    }
+
+    .kpi-value {
+      font-size: 1.35rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+    }
+
+    .kpi-label {
+      font-size: 0.78rem;
+      color: var(--ink-subtle);
+      margin-top: 2px;
+    }
+
+    /* Live QR Simulator Card */
+    .sim-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+    }
+
+    .sim-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 18px;
+      background: var(--surface-dark);
+      color: #e2e8f0;
+    }
+
+    .sim-course {
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: #ffffff;
+    }
+
+    .sim-meta {
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .sim-body {
+      padding: 20px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+    }
+
+    @media (min-width: 520px) {
+      .sim-body {
+        grid-template-columns: 184px 1fr;
+      }
+    }
+
+    .qr-panel {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+    }
+
+    .qr-svg-wrap {
+      width: 148px;
+      height: 148px;
+      padding: 6px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+    }
+
+    .qr-otp {
+      margin-top: 10px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ink);
+      background: var(--surface-muted);
+      padding: 4px 12px;
+      border-radius: 8px;
+    }
+
+    .qr-timer-row {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .qr-timer-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      color: var(--ink-subtle);
+      margin-bottom: 5px;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--emerald));
+      transition: width 0.35s linear;
+    }
+
+    .sim-feed-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .sim-stats-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .mini-stat {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+      background: var(--bg);
+    }
+
+    .mini-stat strong {
+      display: block;
+      font-size: 1.05rem;
+      color: var(--ink);
+    }
+
+    .mini-stat span {
+      font-size: 0.7rem;
+      color: var(--ink-subtle);
+    }
+
+    .feed-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 158px;
+      overflow-y: auto;
+    }
+
+    .feed-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 0.78rem;
+    }
+
+    .feed-item-main {
+      min-width: 0;
+    }
+
+    .feed-item-title {
+      font-weight: 600;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .feed-item-sub {
+      font-size: 0.7rem;
+      color: var(--ink-subtle);
+    }
+
+    .sim-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Section scaffold */
+    .section {
+      padding: 72px 0;
+    }
+
+    .section-alt {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-dark {
+      background: var(--surface-dark);
+      color: #f8fafc;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+
+    .section-kicker {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .section-dark .section-kicker {
+      color: #60a5fa;
+    }
+
+    .section-title {
+      margin: 0 0 10px;
+      font-size: clamp(1.6rem, 2.8vw, 2.2rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+    }
+
+    .section-desc {
+      margin: 0;
+      color: var(--ink-muted);
+      font-size: 1rem;
+    }
+
+    .section-dark .section-desc {
+      color: #94a3b8;
+    }
+
+    /* Feature Grid */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    @media (min-width: 680px) {
+      .grid-3 {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .grid-3 {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .icon-box {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      margin-bottom: 14px;
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .card h3 {
+      margin: 0 0 6px;
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .card p {
+      margin: 0;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      z-index: 60;
+      background: var(--surface-dark);
+      color: #ffffff;
+      border: 1px solid #334155;
+      border-radius: 12px;
+      padding: 11px 16px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      box-shadow: var(--shadow-lg);
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Footer */
+    .site-footer {
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      padding: 36px 0;
+      color: var(--ink-subtle);
+      font-size: 0.875rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#top" class="brand" aria-label="SmartAttend Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="14" y="3" width="7" height="7" rx="1"></rect>
+            <rect x="3" y="14" width="7" height="7" rx="1"></rect>
+            <path d="M14 14h3v3h-3zM19 17v4M14 21h5M21 14v1"></path>
+          </svg>
+        </span>
+        <span>SmartAttend</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Capabilities</a>
+        <a href="#portals">Role Portals</a>
+        <a href="#pipeline">Anti-Proxy Flow</a>
+        <a href="#audit-chain">Audit Chain</a>
+        <a href="#deploy">Deploy</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="https://github.com/SCChintha/SmartAttendance-SIH25016" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub Repo</a>
+        <a href="#deploy" class="btn btn-primary btn-sm">Launch Live</a>
+      </div>
+
+      <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <div class="mobile-drawer-links">
+        <a href="#features">Capabilities</a>
+        <a href="#portals">Role Portals</a>
+        <a href="#pipeline">Anti-Proxy Flow</a>
+        <a href="#audit-chain">Audit Chain</a>
+        <a href="#deploy">Deploy</a>
+      </div>
+      <div class="sim-controls">
+        <a href="https://github.com/SCChintha/SmartAttendance-SIH25016" target="_blank" rel="noopener noreferrer" class="btn btn-secondary btn-sm">GitHub Repo</a>
+        <a href="#deploy" class="btn btn-primary btn-sm">Launch Live</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="badge badge-blue"><span class="pulse-dot"></span> SIH25016 • Production Architecture</span>
+            <span class="badge badge-emerald">Java 21 + React 18</span>
+          </div>
+          <h1>
+            Zero-Proxy College Attendance,
+            <span class="hero-accent">Verified in Real Time.</span>
+          </h1>
+          <p class="hero-lead">
+            SmartAttend pairs 20-second rotating HMAC-SHA256 QR codes, single-device cryptographic binding, Haversine classroom geofencing, STOMP WebSockets, and tamper-evident audit logs into one deployable platform.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#pipeline" class="btn btn-primary">Try 8-Step Anti-Proxy Demo</a>
+            <a href="#deploy" class="btn btn-secondary">Docker &amp; Cloud Deploy</a>
+          </div>
+
+          <div class="hero-kpis">
+            <div>
+              <div class="kpi-value">20s</div>
+              <div class="kpi-label">HMAC QR &amp; OTP rotation</div>
+            </div>
+            <div>
+              <div class="kpi-value">8 Checks</div>
+              <div class="kpi-label">Anti-proxy mark validation</div>
+            </div>
+            <div>
+              <div class="kpi-value">SHA-256</div>
+              <div class="kpi-label">Immutable DB audit chain</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="sim-card" aria-label="Interactive Live Session Simulator">
+          <div class="sim-top">
+            <div>
+              <div class="sim-course">CS301 — Data Structures &amp; Algorithms</div>
+              <div class="sim-meta">Section CSE-A • Room-101 • STOMP /ws Connected</div>
+            </div>
+            <span class="badge badge-emerald"><span class="pulse-dot"></span> OPEN</span>
+          </div>
+
+          <div class="sim-body">
+            <div class="qr-panel">
+              <div class="qr-svg-wrap" id="heroQrBox" aria-label="Rotating QR Preview"></div>
+              <div class="qr-otp mono" id="heroOtpCode">482910</div>
+              <div class="qr-timer-row">
+                <div class="qr-timer-meta">
+                  <span>Window <strong class="mono" id="heroWindowNum">#1</strong></span>
+                  <span>Rotates in <strong class="mono" id="heroCountdown">20s</strong></span>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" id="heroProgressBar" style="width: 100%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sim-feed-panel">
+              <div class="sim-stats-row">
+                <div class="mini-stat">
+                  <strong id="simPresentCount">14</strong>
+                  <span>Present</span>
+                </div>
+                <div class="mini-stat">
+                  <strong id="simLateCount">2</strong>
+                  <span>Late</span>
+                </div>
+                <div class="mini-stat">
+                  <strong id="simBlockedCount">1</strong>
+                  <span>Flagged</span>
+                </div>
+              </div>
+
+              <ul class="feed-list" id="heroLiveFeed" aria-live="polite">
+                <li class="feed-item">
+                  <div class="feed-item-main">
+                    <div class="feed-item-title">23CS004 — Riya Sharma</div>
+                    <div class="feed-item-sub">QR • Device OK • 18m from Room-101</div>
+                  </div>
+                  <span class="badge badge-emerald">PRESENT</span>
+                </li>
+                <li class="feed-item">
+                  <div class="feed-item-main">
+                    <div class="feed-item-title">23CS009 — Aarav Patel</div>
+                    <div class="feed-item-sub">6-Digit Code • Marked +12m</div>
+                  </div>
+                  <span class="badge badge-amber">LATE</span>
+                </li>
+                <li class="feed-item">
+                  <div class="feed-item-main">
+                    <div class="feed-item-title">23CS012 — Unrecognized Device</div>
+                    <div class="feed-item-sub">Blocked • DEVICE_FLAGGED</div>
+                  </div>
+                  <span class="badge badge-rose">BLOCKED</span>
+                </li>
+              </ul>
+
+              <div class="sim-controls">
+                <button type="button" class="btn btn-primary btn-sm" id="btnSimulateScan">Simulate Scan</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnSimulateProxy">Test Proxy Block</button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btnRotateNow">Rotate QR</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Core Engineering</span>
+          <h2 class="section-title">Built for Campus Scale and Zero Cheating</h2>
+          <p class="section-desc">
+            Every rule is enforced server-side in Spring Boot with Flyway-managed MySQL 8 triggers, in-memory access tokens, and deterministic state transitions.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+                <path d="M14 14h7v7h-7z"></path>
+              </svg>
+            </div>
+            <h3>HMAC Rotating QR &amp; 6-Digit OTP</h3>
+            <p>Each session owns a private <code>qr_secret</code> that never leaves the backend. Current and immediate-previous 20s windows are accepted using constant-time verification.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="5" y="2" width="14" height="20" rx="2"></rect>
+                <path d="M12 18h.01"></path>
+              </svg>
+            </div>
+            <h3>Single-Device Binding</h3>
+            <p>Binds each student to one active SHA-256 browser device hash and rejects any device already used for another student in the same session.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                <circle cx="12" cy="10" r="3"></circle>
+              </svg>
+            </div>
+            <h3>Haversine Geofencing</h3>
+            <p>Optionally validates classroom proximity against room coordinates and configurable meter radius, logging violations as <code>GEO_FAIL</code>.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              </svg>
+            </div>
+            <h3>Tamper-Evident Audit Chain</h3>
+            <p>Append-only <code>audit_logs</code> chained by SHA-256 with MySQL <code>BEFORE UPDATE/DELETE</code> triggers and one-click hash-chain verification.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+              </svg>
+            </div>
+            <h3>STOMP Live Roster &amp; Alerts</h3>
+            <p>Faculty watch check-ins appear live over WebSocket, while automated session closing computes attendance shortages and absent streaks.</p>
+          </article>
+
+          <article class="card">
+            <div class="icon-box" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                <polyline points="14 2 14 8 20 8"></polyline>
+                <line x1="8" y1="13" x2="16" y2="13"></line>
+                <line x1="8" y1="17" x2="16" y2="17"></line>
+              </svg>
+            </div>
+            <h3>Bulk CSV Imports &amp; Safe Exports</h3>
+            <p>Bulk-onboard students and conflict-checked timetables via CSV, and export attendance or shortage reports in formula-safe CSV or XLSX.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="portals">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Interactive Preview</span>
+          <h2 class="section-title">Three Role-Dedicated Portals</h2>
+          <p class="section-desc">Explore live calculators and workflows built into Student, Faculty, and Admin dashboards.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div><strong>SmartAttend</strong> (SIH25016) — Production College Attendance System</div>
+      <div class="footer-links">
+        <a href="https://github.com/SCChintha/SmartAttendance-SIH25016" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#features">Capabilities</a>
+        <a href="#deploy">Deployment</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      function showToast(message) {
+        var el = document.getElementById("toast");
+        if (!el) return;
+        el.textContent = message;
+        el.classList.add("show");
+        window.clearTimeout(showToast._timer);
+        showToast._timer = window.setTimeout(function () {
+          el.classList.remove("show");
+        }, 2400);
+      }
+
+      // Pure JS SHA-256 (works reliably even offline on file://)
+      function sha256Hex(ascii) {
+        function rightRotate(value, amount) {
+          return (value >>> amount) | (value << (32 - amount));
+        }
+        var mathPow = Math.pow;
+        var maxWord = mathPow(2, 32);
+        var i, j;
+        var result = "";
+        var words = [];
+        var msg = unescape(encodeURIComponent(ascii));
+        var asciiBitLength = msg.length * 8;
+        var hash = [];
+        var k = [];
+        var primeCounter = 0;
+        var isComposite = {};
+        for (var candidate = 2; primeCounter < 64; candidate++) {
+          if (!isComposite[candidate]) {
+            for (i = 0; i < 313; i += candidate) {
+              isComposite[i] = candidate;
+            }
+            hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+            k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+          }
+        }
+        msg += "\x80";
+        while ((msg.length % 64) - 56) msg += "\x00";
+        for (i = 0; i < msg.length; i++) {
+          j = msg.charCodeAt(i);
+          words[i >> 2] |= j << (((3 - i) % 4) * 8);
+        }
+        words[words.length] = (asciiBitLength / maxWord) | 0;
+        words[words.length] = asciiBitLength;
+
+        for (j = 0; j < words.length;) {
+          var w = words.slice(j, (j += 16));
+          var oldHash = hash.slice(0);
+          for (i = 0; i < 64; i++) {
+            var w15 = w[i - 15], w2 = w[i - 2];
+            var a = hash[0], e = hash[4];
+            var temp1 = hash[7]
+              + (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25))
+              + ((e & hash[5]) ^ (~e & hash[6]))
+              + k[i]
+              + (w[i] = i < 16 ? w[i] : (
+                w[i - 16]
+                + (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3))
+                + w[i - 7]
+                + (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))
+              ) | 0);
+            var temp2 = (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22))
+              + ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+            hash = [(temp1 + temp2) | 0].concat(hash);
+            hash[4] = (hash[4] + temp1) | 0;
+            hash.pop();
+          }
+          for (i = 0; i < 8; i++) {
+            hash[i] = (hash[i] + oldHash[i]) | 0;
+          }
+        }
+        for (i = 0; i < 8; i++) {
+          for (j = 3; j + 1; j--) {
+            var b = (hash[i] >> (j * 8)) & 255;
+            result += (b < 16 ? "0" : "") + b.toString(16);
+          }
+        }
+        return result;
+      }
+
+      // Mobile drawer
+      var menuBtn = document.getElementById("mobileMenuBtn");
+      var drawer = document.getElementById("mobileDrawer");
+      if (menuBtn && drawer) {
+        menuBtn.addEventListener("click", function () {
+          var isOpen = drawer.classList.toggle("open");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+        drawer.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            drawer.classList.remove("open");
+            menuBtn.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      // Hero QR matrix + live 20s window simulator
+      var qrBox = document.getElementById("heroQrBox");
+      var otpEl = document.getElementById("heroOtpCode");
+      var winEl = document.getElementById("heroWindowNum");
+      var countdownEl = document.getElementById("heroCountdown");
+      var progressEl = document.getElementById("heroProgressBar");
+      var windowOffset = 0;
+
+      function isFinderModule(r, c, size) {
+        var inTL = r < 7 && c < 7;
+        var inTR = r < 7 && c >= size - 7;
+        var inBL = r >= size - 7 && c < 7;
+        if (!inTL && !inTR && !inBL) return null;
+        var lr = r >= size - 7 ? r - (size - 7) : r;
+        var lc = c >= size - 7 ? c - (size - 7) : c;
+        if (lr === 0 || lr === 6 || lc === 0 || lc === 6) return true;
+        if (lr >= 2 && lr <= 4 && lc >= 2 && lc <= 4) return true;
+        return false;
+      }
+
+      function renderQr(seedHex) {
+        if (!qrBox) return;
+        var size = 21;
+        var rects = [];
+        for (var r = 0; r < size; r++) {
+          for (var c = 0; c < size; c++) {
+            var finder = isFinderModule(r, c, size);
+            var dark = false;
+            if (finder !== null) {
+              dark = finder;
+            } else if ((r === 7 && c < 8) || (c === 7 && r < 8) || (r === 7 && c >= size - 8) || (c === size - 8 && r < 8) || (r === size - 8 && c < 8) || (c === 7 && r >= size - 8)) {
+              dark = false;
+            } else if (r === 6 || c === 6) {
+              dark = (r + c) % 2 === 0;
+            } else {
+              var idx = (r * size + c) % seedHex.length;
+              var nibble = parseInt(seedHex.charAt(idx), 16);
+              dark = ((nibble + r * 3 + c * 5) % 2) === 0;
+            }
+            if (dark) {
+              rects.push('<rect x="' + c + '" y="' + r + '" width="1" height="1" fill="#0f172a"/>');
+            }
+          }
+        }
+        qrBox.innerHTML = '<svg viewBox="0 0 ' + size + ' ' + size + '" width="134" height="134" shape-rendering="crispEdges" role="img" aria-label="Dynamic QR pattern">' + rects.join("") + "</svg>";
+      }
+
+      var lastWindowRendered = -1;
+      function tickQr() {
+        var nowSec = Math.floor(Date.now() / 1000);
+        var currentWindow = Math.floor(nowSec / 20) + windowOffset;
+        var remaining = 20 - (nowSec % 20);
+        if (countdownEl) countdownEl.textContent = remaining + "s";
+        if (progressEl) progressEl.style.width = ((remaining / 20) * 100) + "%";
+
+        if (currentWindow !== lastWindowRendered) {
+          lastWindowRendered = currentWindow;
+          var digest = sha256Hex("session:104|win:" + currentWindow + "|secret:demo");
+          var numeric = (parseInt(digest.slice(0, 8), 16) % 900000) + 100000;
+          if (otpEl) otpEl.textContent = String(numeric);
+          if (winEl) winEl.textContent = "#" + (currentWindow % 10000);
+          renderQr(digest);
+        }
+      }
+
+      tickQr();
+      window.setInterval(tickQr, 1000);
+
+      var rotateBtn = document.getElementById("btnRotateNow");
+      if (rotateBtn) {
+        rotateBtn.addEventListener("click", function () {
+          windowOffset += 1;
+          lastWindowRendered = -1;
+          tickQr();
+          showToast("Rotated QR token and 6-digit OTP");
+        });
+      }
+
+      // Live WebSocket feed simulation
+      var sampleStudents = [
+        { roll: "23CS015", name: "Meera Nair", dist: "14m", method: "QR" },
+        { roll: "23CS018", name: "Karthik Reddy", dist: "22m", method: "6-Digit Code" },
+        { roll: "23CS021", name: "Divya Verma", dist: "9m", method: "QR" },
+        { roll: "23CS024", name: "Rohan Das", dist: "31m", method: "QR" }
+      ];
+      var sampleIdx = 0;
+      var presentCount = 14;
+      var blockedCount = 1;
+      var feedEl = document.getElementById("heroLiveFeed");
+
+      function prependFeed(title, sub, badgeClass, badgeText) {
+        if (!feedEl) return;
+        var li = document.createElement("li");
+        li.className = "feed-item";
+        li.innerHTML =
+          '<div class="feed-item-main">' +
+            '<div class="feed-item-title"></div>' +
+            '<div class="feed-item-sub"></div>' +
+          '</div>' +
+          '<span class="badge ' + badgeClass + '"></span>';
+        li.querySelector(".feed-item-title").textContent = title;
+        li.querySelector(".feed-item-sub").textContent = sub;
+        li.querySelector(".badge").textContent = badgeText;
+        feedEl.insertBefore(li, feedEl.firstChild);
+        if (feedEl.children.length > 5) {
+          feedEl.removeChild(feedEl.lastElementChild);
+        }
+      }
+
+      var scanBtn = document.getElementById("btnSimulateScan");
+      if (scanBtn) {
+        scanBtn.addEventListener("click", function () {
+          var s = sampleStudents[sampleIdx % sampleStudents.length];
+          sampleIdx += 1;
+          presentCount += 1;
+          document.getElementById("simPresentCount").textContent = String(presentCount);
+          prependFeed(
+            s.roll + " — " + s.name,
+            s.method + " • Device OK • " + s.dist + " from Room-101",
+            "badge-emerald",
+            "PRESENT"
+          );
+          showToast("STOMP broadcast: " + s.roll + " marked PRESENT");
+        });
+      }
+
+      var proxyBtn = document.getElementById("btnSimulateProxy");
+      if (proxyBtn) {
+        proxyBtn.addEventListener("click", function () {
+          blockedCount += 1;
+          document.getElementById("simBlockedCount").textContent = String(blockedCount);
+          prependFeed(
+            "23CS029 — Shared Device Detected",
+            "HTTP 403 • PROXY_SUSPECTED logged to audit chain",
+            "badge-rose",
+            "BLOCKED"
+          );
+          showToast("Anti-proxy blocked duplicate device attempt");
+        });
+      }
+
+      window.SmartAttendDemo = {
+        sha256Hex: sha256Hex,
+        showToast: showToast
+      };
+    })();
+  </script>
+</body>
+</html>
