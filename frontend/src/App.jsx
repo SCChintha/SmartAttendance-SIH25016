@@ -1,10 +1,11 @@
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { AuthProvider, useAuth } from "./auth/AuthContext";
+import { AuthProvider } from "./auth/AuthContext";
 import { ToastProvider } from "./components/ToastProvider";
-import { GuestOnly, homeRouteFor, RequireAuth, RequireRole } from "./components/RouteGuards";
+import { GuestOnly, RequireAuth, RequireRole } from "./components/RouteGuards";
 import { AppLayout } from "./components/AppLayout";
 
+import { LandingPage } from "./pages/LandingPage";
 import { LoginPage } from "./pages/LoginPage";
 import { SignupPage } from "./pages/SignupPage";
 import { ProfileSetupPage } from "./pages/ProfileSetupPage";
@@ -38,12 +39,6 @@ const queryClient = new QueryClient({
   }
 });
 
-function RootRedirect() {
-  const { user, initializing } = useAuth();
-  if (initializing) return null;
-  return <Navigate to={homeRouteFor(user)} replace />;
-}
-
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
@@ -51,7 +46,7 @@ export default function App() {
         <AuthProvider>
           <BrowserRouter>
             <Routes>
-              <Route path="/" element={<RootRedirect />} />
+              <Route path="/" element={<LandingPage />} />
 
               <Route element={<GuestOnly />}>
                 <Route path="/login" element={<LoginPage />} />
@@ -94,7 +89,7 @@ export default function App() {
                 </Route>
               </Route>
 
-              <Route path="*" element={<RootRedirect />} />
+              <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </BrowserRouter>
         </AuthProvider>

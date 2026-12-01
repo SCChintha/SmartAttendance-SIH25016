@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
 import {
   AlertTriangle,
   BarChart3,
@@ -61,10 +61,10 @@ export function AppLayout() {
     <div className="flex h-full flex-col justify-between bg-slate-900 text-slate-100">
       <div>
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-800">
-          <div className="flex items-center gap-2.5">
+          <Link to="/" className="flex items-center gap-2.5 hover:opacity-85">
             <ClipboardCheck className="h-6 w-6 text-blue-400" aria-hidden="true" />
             <span className="text-lg font-bold tracking-tight">SmartAttend</span>
-          </div>
+          </Link>
           <button
             type="button"
             className="lg:hidden text-slate-400 hover:text-white"

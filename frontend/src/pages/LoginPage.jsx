@@ -37,9 +37,14 @@ export function LoginPage() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-slate-100 p-4">
       <div className="w-full max-w-md rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
-        <div className="flex items-center gap-2.5 mb-6">
-          <ClipboardCheck className="h-7 w-7 text-blue-600" aria-hidden="true" />
-          <h1 className="text-2xl font-bold text-slate-900">SmartAttend</h1>
+        <div className="flex items-center justify-between mb-6">
+          <Link to="/" className="flex items-center gap-2.5 hover:opacity-85">
+            <ClipboardCheck className="h-7 w-7 text-blue-600" aria-hidden="true" />
+            <h1 className="text-2xl font-bold text-slate-900">SmartAttend</h1>
+          </Link>
+          <Link to="/" className="text-xs font-medium text-slate-500 hover:text-slate-800">
+            ← Home
+          </Link>
         </div>
 
         <h2 className="text-lg font-semibold text-slate-900">Sign in to your account</h2>
