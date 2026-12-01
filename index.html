@@ -714,6 +714,283 @@
       color: var(--ink-muted);
     }
 
+    /* Tabs & Interactive Portals */
+    .tab-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 6px;
+      border-radius: 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      padding: 9px 16px;
+      border-radius: 10px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      transition: background-color 0.15s, color 0.15s, box-shadow 0.15s;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .portal-panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .portal-panel.active {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    @media (min-width: 860px) {
+      .portal-panel.active {
+        grid-template-columns: 0.9fr 1.1fr;
+        padding: 28px;
+      }
+    }
+
+    .check-list {
+      list-style: none;
+      margin: 16px 0 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .check-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .check-icon {
+      flex-shrink: 0;
+      margin-top: 3px;
+      color: var(--emerald);
+    }
+
+    .widget-box {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      background: var(--bg);
+    }
+
+    .widget-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .widget-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+    }
+
+    .range-row {
+      margin-bottom: 14px;
+    }
+
+    .range-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    .calc-result {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .calc-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .calc-tile span {
+      display: block;
+      font-size: 0.74rem;
+      color: var(--ink-subtle);
+    }
+
+    .calc-tile strong {
+      font-size: 1.3rem;
+      font-weight: 800;
+    }
+
+    .roster-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      background: var(--surface);
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .roster-table th,
+    .roster-table td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .roster-table th {
+      background: var(--surface-muted);
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--ink-subtle);
+    }
+
+    .roster-table tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .field-input {
+      width: 100%;
+      border: 1px solid var(--border-strong);
+      border-radius: 9px;
+      padding: 9px 11px;
+      font-size: 0.84rem;
+      font-family: inherit;
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    /* 8-Step Pipeline */
+    .scenario-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+
+    .scenario-btn {
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      transition: all 0.15s ease;
+    }
+
+    .scenario-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .pipeline-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+
+    @media (min-width: 720px) {
+      .pipeline-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1040px) {
+      .pipeline-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .pipe-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .pipe-step.pass {
+      border-color: #a7f3d0;
+      background: #f0fdf4;
+    }
+
+    .pipe-step.fail {
+      border-color: #fda4af;
+      background: #fff1f2;
+    }
+
+    .pipe-step.skipped {
+      opacity: 0.52;
+    }
+
+    .pipe-num {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--ink-subtle);
+      margin-bottom: 6px;
+    }
+
+    .pipe-step h4 {
+      margin: 0 0 4px;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+
+    .pipe-step p {
+      margin: 0;
+      font-size: 0.77rem;
+      color: var(--ink-muted);
+    }
+
+    .pipe-outcome {
+      margin-top: 16px;
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1018,10 +1295,210 @@
         <div class="section-head">
           <span class="section-kicker">Interactive Preview</span>
           <h2 class="section-title">Three Role-Dedicated Portals</h2>
-          <p class="section-desc">Explore live calculators and workflows built into Student, Faculty, and Admin dashboards.</p>
+          <p class="section-desc">Explore live calculators and enforcement workflows built into the Student, Faculty, and Admin dashboards.</p>
+        </div>
+
+        <div class="tab-strip" role="tablist" aria-label="Role Portals">
+          <button type="button" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-student" id="tab-student">Student Portal</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-faculty" id="tab-faculty">Faculty Console</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-admin" id="tab-admin">Admin Governance</button>
+        </div>
+
+        <div class="portal-panel active" role="tabpanel" id="panel-student" aria-labelledby="tab-student">
+          <div>
+            <span class="badge badge-blue">STUDENT WORKSPACE</span>
+            <h3 style="margin: 12px 0 8px; font-size: 1.35rem;">Live Shortage Forecasting &amp; Fast Check-In</h3>
+            <p style="margin: 0; color: var(--ink-muted);">
+              Students scan the rotating QR or type the 6-digit window code, track per-subject percentages, and get automatic alerts when falling below threshold or hitting consecutive absences.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><code>LATE</code> counts as attended while tracking punctuality separately.</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span><code>EXCUSED</code> and <code>CANCELLED</code> sessions are excluded from the denominator.</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Exact recovery target computed via <code>ceil((t&middot;N &minus; A) / (1 &minus; t))</code>.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="widget-box">
+            <div class="widget-header">
+              <div class="widget-title">75% Shortage &amp; Recovery Calculator</div>
+              <span class="badge badge-amber" id="calcStatusBadge">SHORTAGE</span>
+            </div>
+
+            <div class="range-row">
+              <div class="range-label">
+                <label for="calcAttended">Attended Classes (PRESENT + LATE)</label>
+                <span class="mono" id="calcAttendedVal">13</span>
+              </div>
+              <input id="calcAttended" type="range" min="0" max="40" value="13" />
+            </div>
+
+            <div class="range-row">
+              <div class="range-label">
+                <label for="calcConducted">Conducted Sessions</label>
+                <span class="mono" id="calcConductedVal">20</span>
+              </div>
+              <input id="calcConducted" type="range" min="1" max="40" value="20" />
+            </div>
+
+            <div class="calc-result">
+              <div class="calc-tile">
+                <span>Current Attendance</span>
+                <strong class="mono" id="calcPctOut">65.00%</strong>
+              </div>
+              <div class="calc-tile">
+                <span>Classes Needed for 75%</span>
+                <strong class="mono" id="calcNeedOut">8</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portal-panel" role="tabpanel" id="panel-faculty" aria-labelledby="tab-faculty">
+          <div>
+            <span class="badge badge-emerald">FACULTY WORKSPACE</span>
+            <h3 style="margin: 12px 0 8px; font-size: 1.35rem;">Project Rotating QR &amp; Audit-Logged Overrides</h3>
+            <p style="margin: 0; color: var(--ink-muted);">
+              Faculty open sessions within <code>[start_time &minus; 10m, end_time]</code>, watch live STOMP WebSocket scans, and apply audited overrides with mandatory justification.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Only Admin-approved subject offerings can launch attendance sessions.</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Closing a session auto-marks absent students and refreshes alert streaks.</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Manual overrides enforce a 10+ character reason and record old &rarr; new status.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="widget-box">
+            <div class="widget-header">
+              <div class="widget-title">Manual Override Guard (Min 10 Chars)</div>
+              <span class="badge badge-blue">OWNED OFFERING</span>
+            </div>
+
+            <table class="roster-table" aria-label="Sample faculty roster">
+              <thead>
+                <tr>
+                  <th>Roll No.</th>
+                  <th>Student</th>
+                  <th>Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">23CS001</td>
+                  <td>Ananya Deshmukh</td>
+                  <td><span class="badge badge-emerald">PRESENT</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">23CS007</td>
+                  <td>Siddharth Rao</td>
+                  <td><span class="badge badge-rose" id="overrideTargetBadge">ABSENT</span></td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div style="margin-top: 12px; display: flex; flex-direction: column; gap: 8px;">
+              <label for="overrideReasonInput" style="font-size: 0.78rem; font-weight: 600;">Override reason for 23CS007 (auto-audited)</label>
+              <input id="overrideReasonInput" class="field-input" type="text" placeholder="e.g. Lab medical duty slip verified" value="Hackathon duty letter verified by HOD" />
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnApplyOverride">Set EXCUSED &amp; Audit</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnResetOverride">Reset ABSENT</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="portal-panel" role="tabpanel" id="panel-admin" aria-labelledby="tab-admin">
+          <div>
+            <span class="badge badge-amber">ADMIN CONTROL PLANE</span>
+            <h3 style="margin: 12px 0 8px; font-size: 1.35rem;">Timetable Conflict Guards &amp; Governance</h3>
+            <p style="margin: 0; color: var(--ink-muted);">
+              Admins approve faculty course mappings, reset locked student devices, run bulk CSV imports, tune thresholds, and verify audit log integrity.
+            </p>
+            <ul class="check-list">
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Timetable service rejects same-room, same-faculty, or same-section overlaps.</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Public admin signup is blocked; additional admins are provisioned cleanly in-app.</span>
+              </li>
+              <li>
+                <svg class="check-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                <span>Disabling an account revokes every active refresh token immediately.</span>
+              </li>
+            </ul>
+          </div>
+
+          <div class="widget-box">
+            <div class="widget-header">
+              <div class="widget-title">Faculty Mapping Approval Queue</div>
+              <span class="badge badge-amber" id="adminMapBadge">PENDING</span>
+            </div>
+            <div style="background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px;">
+              <div style="font-weight: 700; font-size: 0.92rem;">Dr. Ananya Rao (EMP1001)</div>
+              <div style="font-size: 0.82rem; color: var(--ink-muted); margin-top: 2px;">
+                Requested Offering: <strong>CS301 — Data Structures (CSE-A, 2026-27 ODD)</strong>
+              </div>
+              <div style="display: flex; gap: 8px; margin-top: 12px;">
+                <button type="button" class="btn btn-primary btn-sm" id="btnApproveMapping">Approve Mapping</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnRejectMapping">Reject</button>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <section class="section section-alt" id="pipeline">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Server-Side Security</span>
+          <h2 class="section-title">8-Step Anti-Proxy Validation Pipeline</h2>
+          <p class="section-desc">
+            Every <code>POST /api/student/attendance/mark</code> request runs sequentially through rate limiting and 8 deterministic validation checks. Test a scenario below:
+          </p>
+        </div>
+
+        <div class="scenario-bar" role="group" aria-label="Validation test scenarios">
+          <button type="button" class="scenario-btn active" data-scenario="valid">Valid Classroom Scan</button>
+          <button type="button" class="scenario-btn" data-scenario="late">Marked After 10m (LATE)</button>
+          <button type="button" class="scenario-btn" data-scenario="expired">Expired QR Token</button>
+          <button type="button" class="scenario-btn" data-scenario="device">Wrong Student Device</button>
+          <button type="button" class="scenario-btn" data-scenario="proxy">Friend's Phone (Proxy)</button>
+          <button type="button" class="scenario-btn" data-scenario="geofence">Outside Geofence (145m)</button>
+        </div>
+
+        <div class="pipeline-grid" id="pipelineGrid"></div>
+
+        <div class="pipe-outcome" id="pipeOutcome">
+          <div>
+            <strong id="pipeOutcomeTitle">HTTP 201 Created — PRESENT</strong>
+            <div style="font-size: 0.84rem; color: var(--ink-muted);" id="pipeOutcomeDesc">All 8 checks passed; attendance recorded and broadcast via STOMP WebSocket.</div>
+          </div>
+          <span class="badge badge-emerald mono" id="pipeOutcomeCode">VERIFIED</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-dark" id="audit-chain"></section>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1282,6 +1759,202 @@
         sha256Hex: sha256Hex,
         showToast: showToast
       };
+
+      // Role Portal Tabs
+      var tabBtns = document.querySelectorAll(".tab-btn");
+      var tabPanels = document.querySelectorAll(".portal-panel");
+      tabBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var targetId = btn.getAttribute("aria-controls");
+          tabBtns.forEach(function (b) { b.setAttribute("aria-selected", "false"); });
+          tabPanels.forEach(function (p) { p.classList.remove("active"); });
+          btn.setAttribute("aria-selected", "true");
+          var panel = document.getElementById(targetId);
+          if (panel) panel.classList.add("active");
+        });
+      });
+
+      // Student 75% Attendance Calculator
+      var attInput = document.getElementById("calcAttended");
+      var condInput = document.getElementById("calcConducted");
+      function updateCalc() {
+        if (!attInput || !condInput) return;
+        var conducted = Math.max(1, parseInt(condInput.value, 10));
+        var attended = parseInt(attInput.value, 10);
+        if (attended > conducted) {
+          attended = conducted;
+          attInput.value = String(attended);
+        }
+        document.getElementById("calcAttendedVal").textContent = String(attended);
+        document.getElementById("calcConductedVal").textContent = String(conducted);
+        var pct = (attended / conducted) * 100;
+        var needed = Math.max(0, Math.ceil((0.75 * conducted - attended) / 0.25));
+        document.getElementById("calcPctOut").textContent = pct.toFixed(2) + "%";
+        document.getElementById("calcNeedOut").textContent = String(needed);
+        var badge = document.getElementById("calcStatusBadge");
+        if (pct < 75) {
+          badge.className = "badge badge-rose";
+          badge.textContent = "SHORTAGE (< 75%)";
+        } else {
+          badge.className = "badge badge-emerald";
+          badge.textContent = "SAFE (>= 75%)";
+        }
+      }
+      if (attInput && condInput) {
+        attInput.addEventListener("input", updateCalc);
+        condInput.addEventListener("input", updateCalc);
+        updateCalc();
+      }
+
+      // Faculty Manual Override Guard
+      var overrideBtn = document.getElementById("btnApplyOverride");
+      var resetOverrideBtn = document.getElementById("btnResetOverride");
+      var overrideInput = document.getElementById("overrideReasonInput");
+      var overrideBadge = document.getElementById("overrideTargetBadge");
+      if (overrideBtn && overrideInput && overrideBadge) {
+        overrideBtn.addEventListener("click", function () {
+          var reason = overrideInput.value.trim();
+          if (reason.length < 10) {
+            showToast("Validation failed: reason must be at least 10 characters");
+            overrideInput.focus();
+            return;
+          }
+          overrideBadge.className = "badge badge-blue";
+          overrideBadge.textContent = "EXCUSED";
+          showToast("Override saved & appended to audit_logs");
+        });
+      }
+      if (resetOverrideBtn && overrideBadge) {
+        resetOverrideBtn.addEventListener("click", function () {
+          overrideBadge.className = "badge badge-rose";
+          overrideBadge.textContent = "ABSENT";
+        });
+      }
+
+      // Admin Mapping Approval
+      var approveBtn = document.getElementById("btnApproveMapping");
+      var rejectBtn = document.getElementById("btnRejectMapping");
+      var mapBadge = document.getElementById("adminMapBadge");
+      if (approveBtn && mapBadge) {
+        approveBtn.addEventListener("click", function () {
+          mapBadge.className = "badge badge-emerald";
+          mapBadge.textContent = "APPROVED";
+          showToast("Mapping approved — faculty can now open CS301 sessions");
+        });
+      }
+      if (rejectBtn && mapBadge) {
+        rejectBtn.addEventListener("click", function () {
+          mapBadge.className = "badge badge-rose";
+          mapBadge.textContent = "REJECTED";
+          showToast("Mapping rejected and audited");
+        });
+      }
+
+      // 8-Step Anti-Proxy Pipeline Simulator
+      var pipelineSteps = [
+        { num: 1, title: "Session Window", desc: "status = OPEN and now <= closes_at" },
+        { num: 2, title: "Active Enrollment", desc: "Student & enrollment both ACTIVE" },
+        { num: 3, title: "Duplicate Check", desc: "No existing record for (session, student)" },
+        { num: 4, title: "Rotating HMAC Token", desc: "Current or previous 20s window matches" },
+        { num: 5, title: "Device Binding", desc: "Matches student's single ACTIVE device hash" },
+        { num: 6, title: "Proxy Detection", desc: "Device not used by another student in session" },
+        { num: 7, title: "Haversine Geofence", desc: "Classroom distance <= room radius (120m)" },
+        { num: 8, title: "Status Assignment", desc: "PRESENT within 10m; LATE afterwards" }
+      ];
+
+      var scenarios = {
+        valid: {
+          failAt: 0,
+          badge: "badge-emerald",
+          code: "201 PRESENT",
+          title: "HTTP 201 Created — Marked PRESENT",
+          desc: "All 8 checks passed (18m from Room-101, +3m after open). Broadcast to faculty over /ws."
+        },
+        late: {
+          failAt: 0,
+          late: true,
+          badge: "badge-amber",
+          code: "201 LATE",
+          title: "HTTP 201 Created — Marked LATE",
+          desc: "Checks 1-7 passed; marked 12 minutes after opened_at, classified as LATE (counts as attended)."
+        },
+        expired: {
+          failAt: 4,
+          badge: "badge-rose",
+          code: "400 INVALID_TOKEN",
+          title: "HTTP 400 Bad Request — INVALID_OR_EXPIRED_TOKEN",
+          desc: "Submitted QR/OTP belongs to window t-2 or older. Constant-time HMAC verification rejected it."
+        },
+        device: {
+          failAt: 5,
+          badge: "badge-rose",
+          code: "403 DEVICE_FLAGGED",
+          title: "HTTP 403 Forbidden — DEVICE_FLAGGED",
+          desc: "Device SHA-256 hash differs from student's registered device. Audited; requires Admin device reset."
+        },
+        proxy: {
+          failAt: 6,
+          badge: "badge-rose",
+          code: "403 PROXY_SUSPECTED",
+          title: "HTTP 403 Forbidden — PROXY_SUSPECTED",
+          desc: "Same device_hash already marked another student in this session. Blocked & logged as SUSPECTED_PROXY."
+        },
+        geofence: {
+          failAt: 7,
+          badge: "badge-rose",
+          code: "403 GEO_FAIL",
+          title: "HTTP 403 Forbidden — GEO_FAIL (145m > 120m)",
+          desc: "Haversine distance exceeded Room-101 radius of 120m. Audited with coordinates & distance."
+        }
+      };
+
+      var pipeGridEl = document.getElementById("pipelineGrid");
+      function renderScenario(key) {
+        var sc = scenarios[key] || scenarios.valid;
+        if (!pipeGridEl) return;
+        pipeGridEl.innerHTML = pipelineSteps.map(function (st) {
+          var cls = "pipe-step";
+          var stateBadge = '<span class="badge badge-emerald">PASS</span>';
+          if (sc.failAt > 0) {
+            if (st.num < sc.failAt) {
+              cls += " pass";
+            } else if (st.num === sc.failAt) {
+              cls += " fail";
+              stateBadge = '<span class="badge badge-rose">BLOCKED</span>';
+            } else {
+              cls += " skipped";
+              stateBadge = '<span class="badge" style="background:#e2e8f0;color:#475569;">SKIPPED</span>';
+            }
+          } else {
+            cls += " pass";
+            if (sc.late && st.num === 8) {
+              stateBadge = '<span class="badge badge-amber">LATE</span>';
+            }
+          }
+          return (
+            '<div class="' + cls + '">' +
+              '<div class="pipe-num"><span>STEP ' + st.num + '</span>' + stateBadge + '</div>' +
+              '<h4>' + st.title + '</h4>' +
+              '<p>' + st.desc + '</p>' +
+            '</div>'
+          );
+        }).join("");
+
+        document.getElementById("pipeOutcomeTitle").textContent = sc.title;
+        document.getElementById("pipeOutcomeDesc").textContent = sc.desc;
+        var outBadge = document.getElementById("pipeOutcomeCode");
+        outBadge.className = "badge mono " + sc.badge;
+        outBadge.textContent = sc.code;
+      }
+
+      document.querySelectorAll(".scenario-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".scenario-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          renderScenario(btn.getAttribute("data-scenario"));
+        });
+      });
+      renderScenario("valid");
     })();
   </script>
 </body>
