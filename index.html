@@ -991,6 +991,261 @@
       background: var(--surface);
     }
 
+    /* Audit Chain Dark Band */
+    .audit-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .audit-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .btn-dark-outline {
+      background: var(--surface-dark-2);
+      color: #e2e8f0;
+      border-color: #334155;
+    }
+
+    .btn-dark-outline:hover {
+      background: #1e293b;
+      border-color: #475569;
+    }
+
+    .audit-chain-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 900px) {
+      .audit-chain-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .audit-block {
+      background: var(--surface-dark-2);
+      border: 1px solid #1e293b;
+      border-radius: 16px;
+      padding: 18px;
+      transition: border-color 0.2s, background-color 0.2s;
+    }
+
+    .audit-block.broken {
+      border-color: #fb7185;
+      background: rgba(136, 19, 55, 0.24);
+    }
+
+    .audit-block.ok {
+      border-color: #34d399;
+    }
+
+    .audit-block-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .audit-kv {
+      font-size: 0.75rem;
+      color: #94a3b8;
+      margin-top: 8px;
+      word-break: break-all;
+    }
+
+    .audit-kv strong {
+      color: #cbd5e1;
+      display: block;
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+    }
+
+    .audit-payload {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #060b16;
+      border: 1px solid #1e293b;
+      color: #e2e8f0;
+      font-size: 0.74rem;
+      overflow-x: auto;
+    }
+
+    .audit-status-bar {
+      margin-top: 16px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--surface-dark-2);
+      border: 1px solid #334155;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.875rem;
+    }
+
+    /* Stack & Deploy */
+    .stack-grid {
+      display: grid;
+      grid-template-columns: repeat(1, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    @media (min-width: 680px) {
+      .stack-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 980px) {
+      .stack-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    .stack-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+
+    .stack-card span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .stack-card strong {
+      display: block;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .stack-card p {
+      margin: 0;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .deploy-box {
+      background: var(--surface-dark);
+      color: #f8fafc;
+      border-radius: var(--radius-xl);
+      border: 1px solid #1e293b;
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .deploy-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 14px 18px;
+      border-bottom: 1px solid #1e293b;
+      background: var(--surface-dark-2);
+    }
+
+    .deploy-tab-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .deploy-tab {
+      border: 1px solid transparent;
+      background: transparent;
+      color: #94a3b8;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .deploy-tab.active {
+      background: #1e293b;
+      border-color: #334155;
+      color: #ffffff;
+    }
+
+    .deploy-pre {
+      margin: 0;
+      padding: 20px;
+      overflow-x: auto;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      line-height: 1.65;
+      color: #e2e8f0;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 820px;
+    }
+
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+    }
+
+    .faq-q {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      padding: 16px 18px;
+      text-align: left;
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .faq-a {
+      display: none;
+      padding: 0 18px 16px;
+      font-size: 0.9rem;
+      color: var(--ink-muted);
+    }
+
+    .faq-item.open .faq-a {
+      display: block;
+    }
+
+    .faq-chevron {
+      transition: transform 0.18s ease;
+      flex-shrink: 0;
+    }
+
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -1498,7 +1753,134 @@
       </div>
     </section>
 
-    <section class="section section-dark" id="audit-chain"></section>
+    <section class="section section-dark" id="audit-chain">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Tamper-Evident Ledger</span>
+          <h2 class="section-title">Cryptographic Audit Hash Chain</h2>
+          <p class="section-desc">
+            Every attendance mark, override, login, and setting update appends a chained <code>SHA-256</code> record guarded by MySQL <code>BEFORE UPDATE/DELETE</code> triggers. Try tampering below:
+          </p>
+        </div>
+
+        <div class="audit-toolbar">
+          <div style="font-size: 0.85rem; color: #cbd5e1;">
+            Formula: <code class="mono" style="color: #93c5fd;">SHA-256(prev_hash + seq + actor + action + entity + canonical_json + occurred_at)</code>
+          </div>
+          <div class="audit-actions">
+            <button type="button" class="btn btn-dark-outline btn-sm" id="btnTamperAudit">Tamper Record #2</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnVerifyAudit">Run Verify Chain</button>
+            <button type="button" class="btn btn-dark-outline btn-sm" id="btnRestoreAudit">Restore Valid Chain</button>
+          </div>
+        </div>
+
+        <div class="audit-chain-grid" id="auditChainGrid"></div>
+
+        <div class="audit-status-bar" id="auditStatusBar">
+          <div>
+            <strong id="auditStatusHeading">Chain Integrity Verified</strong>
+            <div style="font-size: 0.8rem; color: #94a3b8;" id="auditStatusDetail">GET /api/admin/audit/verify returned valid: true across 3 records.</div>
+          </div>
+          <span class="badge badge-emerald mono" id="auditStatusBadge">VALID: TRUE</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="architecture">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Technology Stack</span>
+          <h2 class="section-title">Production Stack Without Shortcuts</h2>
+          <p class="section-desc">Strict schema validation, stateless JWT security, real-time STOMP messaging, and automated CI checks.</p>
+        </div>
+
+        <div class="stack-grid">
+          <div class="stack-card">
+            <span>Backend</span>
+            <strong>Java 21 &amp; Spring Boot 3.3</strong>
+            <p>Spring Security 6 (BCrypt-12, jjwt 0.12.x), STOMP WebSocket, Actuator health, and OpenAPI docs.</p>
+          </div>
+          <div class="stack-card">
+            <span>Database</span>
+            <strong>MySQL 8.0 &amp; Flyway</strong>
+            <p>Six versioned SQL migrations (<code>V1</code>–<code>V6</code>) with <code>ddl-auto=validate</code> and immutability triggers.</p>
+          </div>
+          <div class="stack-card">
+            <span>Frontend</span>
+            <strong>React 18 &amp; Vite</strong>
+            <p>TanStack Query, React Hook Form + Zod, Recharts analytics, Tailwind CSS, and QR scanning/rendering.</p>
+          </div>
+          <div class="stack-card">
+            <span>DevSecOps</span>
+            <strong>Docker, Nginx &amp; CI</strong>
+            <p>Non-root backend image, hardened Nginx headers, GitHub Actions CI, and Testcontainers verification.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="deploy">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Quick Start &amp; Go Live</span>
+          <h2 class="section-title">Run Locally or Deploy Live in Minutes</h2>
+          <p class="section-desc">Switch modes below and copy the exact commands to boot SmartAttend.</p>
+        </div>
+
+        <div class="deploy-box">
+          <div class="deploy-tabs">
+            <div class="deploy-tab-group" role="tablist" aria-label="Deployment methods">
+              <button type="button" class="deploy-tab active" data-deploy="docker">Docker Compose</button>
+              <button type="button" class="deploy-tab" data-deploy="local">Local Dev</button>
+              <button type="button" class="deploy-tab" data-deploy="prod">Live Production</button>
+            </div>
+            <button type="button" class="btn btn-dark-outline btn-sm" id="btnCopyDeploy">Copy Commands</button>
+          </div>
+          <pre class="deploy-pre" id="deployCode"></pre>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Questions</span>
+          <h2 class="section-title">Architecture &amp; Security FAQ</h2>
+        </div>
+
+        <div class="faq-list">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>How does SmartAttend prevent students from sharing QR photos on WhatsApp?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a">
+              Tokens rotate every 20 seconds (accepting only the current and immediate previous window), are locked to each student's single registered device hash, reject the same device marking two students, and can enforce room Haversine GPS geofencing.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Where are JWT access and refresh tokens stored on the frontend?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a">
+              Short-lived 15-minute access JWTs live in memory only (never localStorage). Opaque 7-day refresh tokens rotate on every refresh call and are stored SHA-256 hashed in MySQL so admins can revoke sessions instantly.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>Can we run multiple admins without exposing a public admin signup route?</span>
+              <svg class="faq-chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-a">
+              Yes. Public signup only accepts <code>STUDENT</code> and <code>FACULTY</code>. The initial admin is seeded from environment variables on first startup, and existing admins can create additional admins from the Admin Users console.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -1955,6 +2337,227 @@
         });
       });
       renderScenario("valid");
+
+      // Tamper-Evident Audit Log Chain Verifier (real SHA-256)
+      var GENESIS_HASH = "0000000000000000000000000000000000000000000000000000000000000000";
+      var auditRecords = [];
+      var auditVerifiedState = null;
+
+      function buildValidAuditRecords() {
+        var r1Base = {
+          seq: 1,
+          actor: "1",
+          role: "ADMIN",
+          action: "ADMIN_SEEDED",
+          entity: "USER:1",
+          details: '{"email":"admin@smartattend.edu"}',
+          occurredAt: "2026-12-01T04:00:00.000Z",
+          prevHash: GENESIS_HASH
+        };
+        r1Base.recordHash = sha256Hex(
+          r1Base.prevHash + r1Base.seq + r1Base.actor + r1Base.action + r1Base.entity + r1Base.details + r1Base.occurredAt
+        );
+
+        var r2Base = {
+          seq: 2,
+          actor: "4",
+          role: "FACULTY",
+          action: "SESSION_OPENED",
+          entity: "SESSION:104",
+          details: '{"offeringId":12,"sessionDate":"2026-12-01"}',
+          occurredAt: "2026-12-01T04:30:05.120Z",
+          prevHash: r1Base.recordHash
+        };
+        r2Base.recordHash = sha256Hex(
+          r2Base.prevHash + r2Base.seq + r2Base.actor + r2Base.action + r2Base.entity + r2Base.details + r2Base.occurredAt
+        );
+
+        var r3Base = {
+          seq: 3,
+          actor: "11",
+          role: "STUDENT",
+          action: "ATTENDANCE_MARKED",
+          entity: "SESSION:104",
+          details: '{"method":"QR","status":"PRESENT"}',
+          occurredAt: "2026-12-01T04:31:18.410Z",
+          prevHash: r2Base.recordHash
+        };
+        r3Base.recordHash = sha256Hex(
+          r3Base.prevHash + r3Base.seq + r3Base.actor + r3Base.action + r3Base.entity + r3Base.details + r3Base.occurredAt
+        );
+
+        return [r1Base, r2Base, r3Base];
+      }
+
+      function renderAuditChain(brokenSeq) {
+        var grid = document.getElementById("auditChainGrid");
+        if (!grid) return;
+        grid.innerHTML = auditRecords.map(function (rec) {
+          var isBroken = brokenSeq !== null && rec.seq >= brokenSeq;
+          var cls = "audit-block" + (auditVerifiedState === true ? " ok" : (isBroken ? " broken" : ""));
+          var badge = isBroken
+            ? '<span class="badge badge-rose">' + (rec.seq === brokenSeq ? "HASH MISMATCH" : "CHAIN INVALID") + "</span>"
+            : '<span class="badge badge-emerald">SEQ #' + rec.seq + "</span>";
+          return (
+            '<div class="' + cls + '">' +
+              '<div class="audit-block-top">' +
+                '<strong class="mono" style="font-size:0.84rem;color:#f8fafc;">' + rec.action + "</strong>" +
+                badge +
+              "</div>" +
+              '<div class="audit-payload mono">' + rec.details + "</div>" +
+              '<div class="audit-kv mono"><strong>prev_hash</strong>' + rec.prevHash.slice(0, 26) + "...</div>" +
+              '<div class="audit-kv mono"><strong>record_hash</strong>' + rec.recordHash.slice(0, 26) + "...</div>" +
+            "</div>"
+          );
+        }).join("");
+      }
+
+      function verifyAuditChain() {
+        var expectedPrev = GENESIS_HASH;
+        var brokenSeq = null;
+        for (var i = 0; i < auditRecords.length; i++) {
+          var rec = auditRecords[i];
+          var recomputed = sha256Hex(
+            rec.prevHash + rec.seq + rec.actor + rec.action + rec.entity + rec.details + rec.occurredAt
+          );
+          if (rec.prevHash !== expectedPrev || recomputed !== rec.recordHash) {
+            brokenSeq = rec.seq;
+            break;
+          }
+          expectedPrev = rec.recordHash;
+        }
+        auditVerifiedState = brokenSeq === null;
+        renderAuditChain(brokenSeq);
+
+        var heading = document.getElementById("auditStatusHeading");
+        var detail = document.getElementById("auditStatusDetail");
+        var badge = document.getElementById("auditStatusBadge");
+        if (brokenSeq === null) {
+          heading.textContent = "Chain Integrity Verified";
+          detail.textContent = "GET /api/admin/audit/verify returned valid: true across 3 records.";
+          badge.className = "badge badge-emerald mono";
+          badge.textContent = "VALID: TRUE";
+        } else {
+          heading.textContent = "Tampering Detected at sequence_no=" + brokenSeq;
+          detail.textContent = "Recomputed SHA-256 differs from stored record_hash — downstream chain invalidated.";
+          badge.className = "badge badge-rose mono";
+          badge.textContent = "BROKEN AT #" + brokenSeq;
+        }
+      }
+
+      auditRecords = buildValidAuditRecords();
+      verifyAuditChain();
+
+      var tamperBtn = document.getElementById("btnTamperAudit");
+      var verifyBtn = document.getElementById("btnVerifyAudit");
+      var restoreBtn = document.getElementById("btnRestoreAudit");
+      if (tamperBtn) {
+        tamperBtn.addEventListener("click", function () {
+          auditRecords[1].details = '{"offeringId":99,"sessionDate":"2026-12-01","tampered":true}';
+          auditVerifiedState = null;
+          renderAuditChain(null);
+          showToast("Modified Record #2 details_json — click Run Verify Chain");
+        });
+      }
+      if (verifyBtn) {
+        verifyBtn.addEventListener("click", function () {
+          verifyAuditChain();
+          showToast(auditVerifiedState ? "Audit chain verified intact" : "Tampering detected at sequence #2!");
+        });
+      }
+      if (restoreBtn) {
+        restoreBtn.addEventListener("click", function () {
+          auditRecords = buildValidAuditRecords();
+          verifyAuditChain();
+          showToast("Restored valid SHA-256 chain");
+        });
+      }
+
+      // Deploy tabs & copy-to-clipboard (works on file://)
+      var deploySnippets = {
+        docker: [
+          "git clone https://github.com/SCChintha/SmartAttendance-SIH25016.git",
+          "cd SmartAttendance-SIH25016",
+          "cp .env.example .env",
+          "docker compose up -d --build",
+          "# Frontend: http://localhost:3000 | Health: http://localhost:8080/actuator/health"
+        ].join("\n"),
+        local: [
+          "# 1. Copy .env.example -> .env and set DB_PASSWORD + JWT_SECRET",
+          "cp .env.example .env",
+          "",
+          "# 2. Start Backend (Spring Boot auto-imports .env)",
+          "cd backend && mvn spring-boot:run",
+          "",
+          "# 3. Start Frontend (in another terminal)",
+          "cd frontend && npm install && npm run dev"
+        ].join("\n"),
+        prod: [
+          "# Required environment variables for live HTTPS deployment",
+          "SPRING_PROFILES_ACTIVE=prod",
+          "JWT_SECRET=$(openssl rand -base64 48)",
+          "DB_URL=jdbc:mysql://your-db-host:3306/smartattend?useSSL=true&serverTimezone=UTC",
+          "DB_USERNAME=smartattend_user",
+          "DB_PASSWORD=<strong-password>",
+          "FRONTEND_ORIGIN=https://attend.yourcollege.edu",
+          "ADMIN_EMAIL=admin@yourcollege.edu",
+          "ADMIN_PASSWORD=<strong-admin-password>"
+        ].join("\n")
+      };
+
+      var activeDeployKey = "docker";
+      var deployCodeEl = document.getElementById("deployCode");
+      function renderDeploy(key) {
+        activeDeployKey = key;
+        if (deployCodeEl) deployCodeEl.textContent = deploySnippets[key] || deploySnippets.docker;
+      }
+      document.querySelectorAll(".deploy-tab").forEach(function (tab) {
+        tab.addEventListener("click", function () {
+          document.querySelectorAll(".deploy-tab").forEach(function (t) { t.classList.remove("active"); });
+          tab.classList.add("active");
+          renderDeploy(tab.getAttribute("data-deploy"));
+        });
+      });
+      renderDeploy("docker");
+
+      var copyBtn = document.getElementById("btnCopyDeploy");
+      if (copyBtn) {
+        copyBtn.addEventListener("click", function () {
+          var text = deploySnippets[activeDeployKey] || "";
+          function fallbackCopy() {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand("copy");
+              showToast("Copied commands to clipboard");
+            } catch (e) {
+              showToast("Select and copy the commands manually");
+            }
+            document.body.removeChild(ta);
+          }
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(function () {
+              showToast("Copied commands to clipboard");
+            }, fallbackCopy);
+          } else {
+            fallbackCopy();
+          }
+        });
+      }
+
+      // FAQ Accordion
+      document.querySelectorAll(".faq-q").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var item = btn.closest(".faq-item");
+          if (!item) return;
+          var isOpen = item.classList.toggle("open");
+          btn.setAttribute("aria-expanded", String(isOpen));
+        });
+      });
     })();
   </script>
 </body>
