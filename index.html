@@ -164,6 +164,7 @@
       font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.01em;
+      white-space: nowrap;
     }
 
     .badge-blue {
@@ -364,7 +365,8 @@
     }
 
     .hero-eyebrow {
-      display: inline-flex;
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
       margin-bottom: 18px;
@@ -461,7 +463,7 @@
 
     @media (min-width: 520px) {
       .sim-body {
-        grid-template-columns: 184px 1fr;
+        grid-template-columns: 196px 1fr;
       }
     }
 
@@ -506,9 +508,11 @@
     .qr-timer-meta {
       display: flex;
       justify-content: space-between;
-      font-size: 0.72rem;
+      gap: 6px;
+      font-size: 0.69rem;
       color: var(--ink-subtle);
       margin-bottom: 5px;
+      white-space: nowrap;
     }
 
     .progress-track {
@@ -1455,7 +1459,7 @@
               <div class="sim-controls">
                 <button type="button" class="btn btn-primary btn-sm" id="btnSimulateScan">Simulate Scan</button>
                 <button type="button" class="btn btn-secondary btn-sm" id="btnSimulateProxy">Test Proxy Block</button>
-                <button type="button" class="btn btn-ghost btn-sm" id="btnRotateNow">Rotate QR</button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btnRotateNow">Rotate QR</button>
               </div>
             </div>
           </div>
