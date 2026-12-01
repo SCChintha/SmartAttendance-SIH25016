@@ -1,0 +1,22 @@
+* text=auto eol=lf
+
+*.java text diff=java
+*.xml text
+*.properties text
+*.sql text
+*.yml text
+*.yaml text
+*.js text
+*.jsx text
+*.json text
+*.css text
+*.html text
+*.md text
+*.conf text
+*.sh text eol=lf
+
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.woff2 binary
