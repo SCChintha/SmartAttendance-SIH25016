@@ -5,7 +5,7 @@ RUN mvn -B dependency:resolve -DincludeScope=runtime
 COPY src ./src
 RUN mvn -B package -DskipTests
 
-FROM eclipse-temurin:21-jre
+FROM eclipse-temurin:25-jre
 WORKDIR /app
 RUN apt-get update \
     && apt-get install -y --no-install-recommends curl \
