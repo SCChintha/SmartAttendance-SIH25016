@@ -2,7 +2,7 @@
 
 SmartAttend is a production-quality college attendance management system built with **Java 21 / Spring Boot 3.3 / MySQL 8 / Flyway** and **React 18 / Vite / Tailwind CSS / TanStack Query / Recharts**.
 
-> **Interactive Project Showcase:** Open [index.html](index.html) directly in any browser (`file://`) — or enable **GitHub Pages** (`main` branch, `/ (root)`) — for a zero-dependency interactive landing page featuring a live rotating QR simulator, 75% shortage calculator, 8-step anti-proxy pipeline tester, and SHA-256 audit-chain verifier.
+- **Unified Web Application:** Opening `http://localhost:3000/` launches SmartAttend's interactive landing showcase (live rotating QR & 6-digit OTP simulator, 75% shortage recovery calculator, 8-step anti-proxy pipeline tester, and SHA-256 audit-chain verifier) seamlessly connected to `/login`, `/signup`, and the Student, Faculty, and Admin portals.
 
 ---
 
