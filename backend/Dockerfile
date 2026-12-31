@@ -15,6 +15,7 @@ RUN apt-get update \
 COPY --from=build /app/target/*.jar app.jar
 RUN chown spring:spring app.jar
 USER spring:spring
+LABEL org.opencontainers.image.source="https://github.com/SCChintha/SmartAttendance-SIH25016"
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s --start-period=40s --retries=3 \
   CMD curl -sf "http://127.0.0.1:${PORT:-8080}/actuator/health" || exit 1
