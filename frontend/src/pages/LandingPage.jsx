@@ -72,19 +72,23 @@ const STACK_CARDS = [
     desc: "TanStack Query, React Hook Form + Zod, Recharts analytics, Tailwind CSS, and QR scanning."
   },
   {
-    layer: "DevSecOps",
-    title: "Docker, Nginx & CI",
-    desc: "Non-root backend image, hardened Nginx headers, GitHub Actions CI, and Testcontainers."
+    layer: "Cloud & CI",
+    title: "Vercel, Render & Aiven",
+    desc: "Vercel SPA hosting, non-root Docker backend on Render, Aiven MySQL 8, and GitHub Actions CI."
   }
 ];
 
 const DEPLOY_SNIPPETS = {
-  docker: [
-    "git clone https://github.com/SCChintha/SmartAttendance-SIH25016.git",
-    "cd SmartAttendance-SIH25016",
-    "cp .env.example .env",
-    "docker compose up -d --build",
-    "# Unified App: http://localhost:3000 | Health: http://localhost:8080/actuator/health"
+  cloud: [
+    "# 1. Database (Aiven MySQL 8): enable log_bin_trust_function_creators = ON",
+    "# 2. Backend (Render Blueprint via render.yaml): Docker -> /actuator/health",
+    "SPRING_PROFILES_ACTIVE=prod",
+    "DB_URL=jdbc:mysql://<host>:<port>/defaultdb?sslMode=REQUIRED&serverTimezone=UTC",
+    "FRONTEND_ORIGIN=https://<your-app>.vercel.app",
+    "",
+    "# 3. Frontend (Vercel Root Directory = frontend)",
+    "VITE_API_BASE_URL=https://<your-api>.onrender.com/api",
+    "VITE_WS_URL=wss://<your-api>.onrender.com/ws"
   ].join("\n"),
   local: [
     "# 1. Copy .env.example -> .env and set DB_PASSWORD + JWT_SECRET",
@@ -96,16 +100,12 @@ const DEPLOY_SNIPPETS = {
     "# 3. Start Frontend (in another terminal)",
     "cd frontend && npm install && npm run dev"
   ].join("\n"),
-  prod: [
-    "# Required environment variables for live HTTPS deployment",
-    "SPRING_PROFILES_ACTIVE=prod",
-    "JWT_SECRET=$(openssl rand -base64 48)",
-    "DB_URL=jdbc:mysql://your-db-host:3306/smartattend?useSSL=true&serverTimezone=UTC",
-    "DB_USERNAME=smartattend_user",
-    "DB_PASSWORD=<strong-password>",
-    "FRONTEND_ORIGIN=https://attend.yourcollege.edu",
-    "ADMIN_EMAIL=admin@yourcollege.edu",
-    "ADMIN_PASSWORD=<strong-admin-password>"
+  tests: [
+    "# Backend unit tests + Testcontainers MySQL 8 integration suite",
+    "cd backend && mvn test",
+    "",
+    "# Frontend production bundle check",
+    "cd frontend && npm ci && npm run build"
   ].join("\n")
 };
 
@@ -136,7 +136,7 @@ export function LandingPage() {
   const { user, logout } = useAuth();
   const toast = useToast();
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [deployKey, setDeployKey] = useState("docker");
+  const [deployKey, setDeployKey] = useState("cloud");
   const [openFaq, setOpenFaq] = useState(0);
 
   const dashboardRoute = user ? homeRouteFor(user) : "/login";
@@ -483,9 +483,9 @@ export function LandingPage() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-5 py-3.5">
                 <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Deploy options">
                   {[
-                    { id: "docker", label: "Docker Compose" },
+                    { id: "cloud", label: "Vercel + Render + Aiven" },
                     { id: "local", label: "Local Dev" },
-                    { id: "prod", label: "Live Production" }
+                    { id: "tests", label: "Tests & Build" }
                   ].map((tab) => (
                     <button
                       key={tab.id}

@@ -1,7 +1,7 @@
 import axios from "axios";
 
 const REFRESH_KEY = "smartattend_refresh_token";
-const API_BASE = import.meta.env.VITE_API_BASE_URL || "/api";
+const API_BASE = (import.meta.env.VITE_API_BASE_URL || "/api").trim().replace(/\/+$/, "");
 
 let inMemoryAccessToken = null;
 let onSessionLost = null;

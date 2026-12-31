@@ -11,7 +11,7 @@ export function useSessionSocket(sessionId, enabled, onEvent) {
     if (!token) return;
 
     const proto = window.location.protocol === "https:" ? "wss:" : "ws:";
-    const explicitWs = import.meta.env.VITE_WS_URL;
+    const explicitWs = import.meta.env.VITE_WS_URL?.trim().replace(/\/+$/, "");
     const brokerURL = explicitWs || `${proto}//${window.location.host}/ws`;
 
     const client = new Client({
