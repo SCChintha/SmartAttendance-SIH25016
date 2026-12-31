@@ -73,22 +73,22 @@ const STACK_CARDS = [
   },
   {
     layer: "Cloud & CI",
-    title: "Vercel, Render & Aiven",
-    desc: "Vercel SPA hosting, non-root Docker backend on Render, Aiven MySQL 8, and GitHub Actions CI."
+    title: "Azure, Vercel & GHCR",
+    desc: "Azure MySQL 8 Flexible Server, Azure Container Apps via GHCR, Vercel SPA, and GitHub CI."
   }
 ];
 
 const DEPLOY_SNIPPETS = {
   cloud: [
-    "# 1. Database (Aiven MySQL 8): enable log_bin_trust_function_creators = ON",
-    "# 2. Backend (Render Blueprint via render.yaml): Docker -> /actuator/health",
+    "# 1. Database: Azure MySQL 8 Flexible Server (triggers enabled by default)",
+    "# 2. Backend: Azure Container Apps pulling ghcr.io/scchintha/smartattend-api:latest",
     "SPRING_PROFILES_ACTIVE=prod",
-    "DB_URL=jdbc:mysql://<host>:<port>/defaultdb?sslMode=REQUIRED&serverTimezone=UTC",
+    "DB_URL=jdbc:mysql://<server>.mysql.database.azure.com:3306/smartattend?createDatabaseIfNotExist=true&sslMode=REQUIRED&serverTimezone=UTC",
     "FRONTEND_ORIGIN=https://<your-app>.vercel.app",
     "",
     "# 3. Frontend (Vercel Root Directory = frontend)",
-    "VITE_API_BASE_URL=https://<your-api>.onrender.com/api",
-    "VITE_WS_URL=wss://<your-api>.onrender.com/ws"
+    "VITE_API_BASE_URL=https://<your-api>.azurecontainerapps.io/api",
+    "VITE_WS_URL=wss://<your-api>.azurecontainerapps.io/ws"
   ].join("\n"),
   local: [
     "# 1. Copy .env.example -> .env and set DB_PASSWORD + JWT_SECRET",
@@ -483,7 +483,7 @@ export function LandingPage() {
               <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800 bg-slate-900 px-5 py-3.5">
                 <div className="flex flex-wrap gap-1.5" role="tablist" aria-label="Deploy options">
                   {[
-                    { id: "cloud", label: "Vercel + Render + Aiven" },
+                    { id: "cloud", label: "Azure + Vercel" },
                     { id: "local", label: "Local Dev" },
                     { id: "tests", label: "Tests & Build" }
                   ].map((tab) => (

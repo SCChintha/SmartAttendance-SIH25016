@@ -13,40 +13,84 @@ SmartAttend is a production-quality college attendance management system built w
 - **Tamper-Evident Audit Log:** Every sensitive action appends a row to `audit_logs` chained via `SHA-256(prev_hash + sequence_no + actor_user_id + action + entity_type + entity_id + canonical details_json + occurred_at)`. MySQL `BEFORE UPDATE` and `BEFORE DELETE` triggers enforce append-only immutability, and `GET /api/admin/audit/verify` re-walks the entire chain.
 - **Rotating QR & Anti-Proxy Attendance:** Sessions generate an HMAC-SHA256 rotating QR token + 6-digit code (`qr_secret` never leaves the backend), validate single-device registration per student (`registered_devices`), reject cross-student device reuse, optionally enforce room Haversine geofencing, rate-limit `POST /api/student/attendance/mark` (10 req/min/user), and broadcast live attendance updates over STOMP WebSocket (`/ws` → `/topic/sessions/{id}`).
 - **Frontend Auth Token Storage:** Access JWTs (15 min) are stored **in memory** only (never persisted to `localStorage`), while opaque rotating refresh tokens (7 days) are stored in **`localStorage`** (`smartattend_refresh_token`) so reloads restore the session via `POST /api/auth/refresh`. The Axios interceptor automatically refreshes once on `401` and retries failed requests.
-- **Production & Export Hardening:** Backend container (`backend/Dockerfile`) runs as non-root (`spring`), exposes `/actuator/health` without details, Vercel configuration ([frontend/vercel.json](frontend/vercel.json)) applies SPA rewrites + strict security headers, and CSV exports neutralize formula injection (`=`, `+`, `-`, `@`).
+- **Cloud & CI Hardening:** GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) tests backend & frontend, packages the non-root [backend/Dockerfile](backend/Dockerfile) image, and publishes it to free **GitHub Container Registry (`ghcr.io`)** for **Azure Container Apps**. [frontend/vercel.json](frontend/vercel.json) configures SPA rewrites, security headers, and `/assets/*` caching.
 
 ---
 
-## Live Cloud Deployment (Aiven MySQL + Render + Vercel)
+## Live Cloud Deployment (Azure Free + Vercel)
 
-This repository is pre-configured with [render.yaml](render.yaml) (backend) and [frontend/vercel.json](frontend/vercel.json) (frontend):
+### 1. Wait for GHCR Image Publish
+After pushing to `main`, wait for the **SmartAttend CI** workflow in GitHub **Actions** to publish `ghcr.io/scchintha/smartattend-api:latest`.  
+Under GitHub **Packages → `smartattend-api` → Package settings**, change visibility to **Public** so Azure Container Apps can pull the image without needing a paid Azure Container Registry.
 
-### 1. Database — Aiven Free MySQL 8
-1. Create a MySQL 8 service on Aiven and copy the **Host**, **Port**, **Database** (`defaultdb`), **User** (`avnadmin`), and **Password**.
-2. In Aiven **Service Settings → Advanced Configuration**, enable **`log_bin_trust_function_creators = ON`** so Flyway migration `V6` can create the `audit_logs` immutability triggers.
-3. Construct your JDBC URL:
-   ```text
-   jdbc:mysql://<HOST>:<PORT>/defaultdb?sslMode=REQUIRED&serverTimezone=UTC
-   ```
+### 2. Provision Azure MySQL 8 + Container App (Azure Cloud Shell)
+Open **`https://portal.azure.com`** → **Cloud Shell (`>_`)** → **Bash**:
 
-### 2. Backend — Render (`render.yaml`)
-1. On Render, choose **New → Blueprint** and connect `SCChintha/SmartAttendance-SIH25016` (or create a Docker Web Service with Root Directory = `backend`).
-2. Set the secret environment variables (Render auto-generates `JWT_SECRET` from `render.yaml`):
-   - `DB_URL` = your Aiven JDBC URL above
-   - `DB_USERNAME` = `avnadmin`
-   - `DB_PASSWORD` = your Aiven password
-   - `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_NAME` = initial Admin credentials
-   - `SPRING_PROFILES_ACTIVE` = `prod` *(or `dev` if you want sample demo faculty/students/subjects seeded)*
-   - `FRONTEND_ORIGIN` = `https://<your-vercel-app>.vercel.app` *(update right after Vercel deploy)*
-3. Wait for `https://<your-render-service>.onrender.com/actuator/health` to return `{"status":"UP"}`.
+```bash
+RG="smartattend-rg"
+LOC="centralindia"
+DB_SERVER="smartattend-db-$RANDOM"
+DB_USER="smartattendadmin"
+DB_PASS="<StrongDbPassword!2026>"
 
-### 3. Frontend — Vercel (`frontend/vercel.json`)
-1. On Vercel, **Add New Project** → import `SCChintha/SmartAttendance-SIH25016`.
-2. Set **Root Directory** to `frontend` (Framework Preset: Vite, Build Command: `npm run build`, Output Directory: `dist`).
+az group create -n "$RG" -l "$LOC"
+
+# MySQL 8 Flexible Server (log_bin_trust_function_creators is ON by default)
+az mysql flexible-server create \
+  -g "$RG" -n "$DB_SERVER" -l "$LOC" \
+  --admin-user "$DB_USER" --admin-password "$DB_PASS" \
+  --sku-name Standard_B1ms --tier Burstable \
+  --version 8.0.21 --storage-size 20 --yes
+
+az mysql flexible-server firewall-rule create \
+  -g "$RG" -n "$DB_SERVER" \
+  --rule-name AllowAzureServices \
+  --start-ip-address 0.0.0.0 --end-ip-address 0.0.0.0
+
+# Container Apps Environment & Backend App (free GHCR image, managed HTTPS + WebSockets)
+az containerapp env create \
+  --name smartattend-env \
+  --resource-group "$RG" \
+  --location "$LOC"
+
+JWT_SECRET=$(openssl rand -base64 48 | tr -d '\n')
+DB_URL="jdbc:mysql://${DB_SERVER}.mysql.database.azure.com:3306/smartattend?createDatabaseIfNotExist=true&sslMode=REQUIRED&serverTimezone=UTC"
+
+az containerapp create \
+  --name smartattend-api \
+  --resource-group "$RG" \
+  --environment smartattend-env \
+  --image ghcr.io/scchintha/smartattend-api:latest \
+  --ingress external \
+  --target-port 8080 \
+  --cpu 0.5 --memory 1.0Gi \
+  --min-replicas 1 --max-replicas 1 \
+  --env-vars \
+    PORT=8080 \
+    SPRING_PROFILES_ACTIVE=prod \
+    APP_TIMEZONE=Asia/Kolkata \
+    JWT_SECRET="$JWT_SECRET" \
+    DB_URL="$DB_URL" \
+    DB_USERNAME="$DB_USER" \
+    DB_PASSWORD="$DB_PASS" \
+    FRONTEND_ORIGIN="http://localhost:3000" \
+    ADMIN_EMAIL="<your-admin-email>" \
+    ADMIN_PASSWORD="<StrongAdminPass1>" \
+    ADMIN_NAME="System Administrator"
+```
+Verify `https://<your-container-app-fqdn>/actuator/health` returns `{"status":"UP"}`.
+
+### 3. Deploy Frontend on Vercel (`frontend/vercel.json`)
+1. On **Vercel**, **Add New Project** → import `SCChintha/SmartAttendance-SIH25016`.
+2. Set **Root Directory** to `frontend` (Framework: Vite, Build: `npm run build`, Output: `dist`).
 3. Add **Environment Variables**:
-   - `VITE_API_BASE_URL` = `https://<your-render-service>.onrender.com/api`
-   - `VITE_WS_URL` = `wss://<your-render-service>.onrender.com/ws`
-4. Deploy, copy your `https://<your-app>.vercel.app` URL, and set it as `FRONTEND_ORIGIN` on Render.
+   - `VITE_API_BASE_URL` = `https://<your-container-app-fqdn>/api`
+   - `VITE_WS_URL` = `wss://<your-container-app-fqdn>/ws`
+4. Deploy, copy your `https://<your-app>.vercel.app` URL, and update CORS on Azure:
+   ```bash
+   az containerapp update -n smartattend-api -g "$RG" \
+     --set-env-vars FRONTEND_ORIGIN="https://<your-app>.vercel.app"
+   ```
 
 ---
 
@@ -101,8 +145,6 @@ When running with `SPRING_PROFILES_ACTIVE=dev`, `AdminSeeder` and `DevDataSeeder
 ---
 
 ## Running Tests & CI
-
-GitHub Actions ([.github/workflows/ci.yml](.github/workflows/ci.yml)) runs backend unit + Testcontainers integration tests, builds the React bundle, and verifies the Render backend Docker image on every push and pull request.
 
 ```bash
 # Backend unit & Testcontainers integration tests
