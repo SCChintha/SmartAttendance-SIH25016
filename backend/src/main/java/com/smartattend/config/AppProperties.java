@@ -35,6 +35,7 @@ public class AppProperties {
             }
             return Arrays.stream(allowedOrigin.split(","))
                     .map(String::trim)
+                    .map(s -> s.replaceAll("/+$", ""))
                     .filter(s -> !s.isEmpty())
                     .toList();
         }
